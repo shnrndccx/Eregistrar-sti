@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STI e-Registrar | System Logs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #1e40af;
+      color: white;
+      height: 100vh;
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+    .sidebar img {
+      display: block;
+      margin: 0 auto 10px;
+      width: 80px;
+    }
+    .sidebar h2 {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      margin: 5px 0;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #facc15;
+      color: black;
+      font-weight: bold;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 250px;
+      padding: 30px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #1e3a8a;
+    }
+
+    /* User Dropdown */
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+    .user-profile img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid #1e40af;
+    }
+    .user-dropdown {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: none;
+      flex-direction: column;
+      min-width: 160px;
+      z-index: 1000;
+    }
+    .user-dropdown a {
+      padding: 10px 15px;
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+    .user-dropdown a:hover {
+      background: #f4f4f4;
+    }
+
+    /* Logs Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+    th {
+      background: #1e40af;
+      color: white;
+    }
+    tr:hover {
+      background: #f4f4f4;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .filter-section input,
+    .filter-section select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .filter-section button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #1e40af;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .filter-section button:hover {
+      background: #facc15;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="e-logo.png" alt="STI e-Registrar Logo">
+    <h2>Admin Panel</h2>
+    <a href="dashboard-admin.html">🏠 Dashboard</a>
+    <a href="manageusers.html">👥 Manage Users</a>
+    <a href="systemlogs.html" class="active">📝 System Logs</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <h1>System Logs</h1>
+      <div class="user-profile" id="user-menu">
+        <span>Admin</span>
+        <img src="https://i.pravatar.cc/100?img=50" alt="Admin Profile">
+
+        <!-- Dropdown -->
+        <div class="user-dropdown" id="user-dropdown">
+          <a href="logout.html">🚪 Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-section">
+      <input type="date" id="filter-date">
+      <select id="filter-type">
+        <option value="">All Types</option>
+        <option value="login">Login</option>
+        <option value="logout">Logout</option>
+        <option value="update">Update</option>
+        <option value="delete">Delete</option>
+      </select>
+      <button onclick="filterLogs()">Filter</button>
+    </div>
+
+    <table id="logs-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>User</th>
+          <th>Action</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>2025-09-13 09:15</td>
+          <td>John Doe</td>
+          <td>Login</td>
+          <td>Successful login from IP 192.168.1.2</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>2025-09-12 14:30</td>
+          <td>Jane Smith</td>
+          <td>Update</td>
+          <td>Updated user profile for Bob Johnson</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>2025-09-11 16:05</td>
+          <td>Admin</td>
+          <td>Delete</td>
+          <td>Deleted a system module</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>2025-09-13 10:20</td>
+          <td>Bob Johnson</td>
+          <td>Logout</td>
+          <td>Logged out from web portal</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Toggle User Dropdown
+    const userMenu = document.getElementById("user-menu");
+    const userDropdown = document.getElementById("user-dropdown");
+
+    userMenu.addEventListener("click", () => {
+      userDropdown.style.display = userDropdown.style.display === "flex" ? "none" : "flex";
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!userMenu.contains(e.target)) {
+        userDropdown.style.display = "none";
+      }
+    });
+
+    // Filter Logs
+    function filterLogs() {
+      const dateFilter = document.getElementById('filter-date').value;
+      const typeFilter = document.getElementById('filter-type').value.toLowerCase();
+      const table = document.getElementById('logs-table');
+      const rows = table.getElementsByTagName('tr');
+
+      for (let i = 1; i < rows.length; i++) {
+        let date = rows[i].cells[1].innerText.split(' ')[0];
+        let type = rows[i].cells[3].innerText.toLowerCase();
+        let show = true;
+
+        if (dateFilter && date !== dateFilter) show = false;
+        if (typeFilter && type !== typeFilter) show = false;
+
+        rows[i].style.display = show ? '' : 'none';
+      }
+    }
+  </script>
+</body>
+</html>

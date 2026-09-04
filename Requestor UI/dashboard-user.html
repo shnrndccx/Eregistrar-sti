@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STI e-Registrar Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #1e40af;
+      color: white;
+      height: 100vh;
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .sidebar img {
+      display: block;
+      margin: 0 auto 10px;
+      width: 80px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      margin: 5px 0;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #facc15;
+      color: black;
+      font-weight: bold;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 40px 50px;
+      margin-left: 250px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .header p {
+      margin: 5px 0 0;
+      color: #6b7280;
+    }
+
+    /* Right side of header */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    .icons {
+      display: flex;
+      gap: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .icon {
+      position: relative;
+    }
+
+    .icon::after {
+      content: "3"; /* Notification count */
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    /* Notification dropdown */
+    .notification-dropdown {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 70px;
+      width: 320px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .notification-dropdown h4 {
+      margin: 0;
+      padding: 12px;
+      background: #1e40af;
+      color: white;
+      font-size: 16px;
+    }
+
+    .notification-item {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .notification-item:last-child {
+      border-bottom: none;
+    }
+
+    .notification-item span {
+      display: block;
+      font-size: 12px;
+      color: gray;
+      margin-top: 4px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .user-profile img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+    }
+
+    /* User dropdown */
+    .user-dropdown {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: none;
+      flex-direction: column;
+      min-width: 150px;
+      z-index: 1000;
+    }
+
+    .user-dropdown a {
+      padding: 10px 15px;
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .user-dropdown a:hover {
+      background: #f4f4f4;
+    }
+
+    /* Cards Layout */
+    .bottom-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .card p, .card ul {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #374151;
+      margin: 0;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="e-logo.png" alt="STI e-Registrar Logo">
+    <h2>STI e-Registrar</h2>
+    <a href="dashboard-user.html" class="active">🏠 Dashboard</a>
+    <a href="services.html">🛠 Services</a>
+    <a href="requeststatus.html">📄 My Requests</a>
+    <a href="payment.html">💳 Payment</a>
+    <!-- Profile + Logout removed here -->
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1>Welcome back, Juan 👋</h1>
+        <p>Here’s your request summary</p>
+      </div>
+      <div class="header-right">
+        <div class="icons">
+          <span class="icon" id="notif-bell">🔔</span>
+        </div>
+        <div class="user-profile" id="user-menu">
+          <span>Juan Dela Cruz</span>
+          <img src="https://i.pravatar.cc/100?img=12" alt="User Profile">
+
+          <!-- Dropdown -->
+          <div class="user-dropdown" id="user-dropdown">
+            <a href="profile.html">👤 Profile</a>
+            <a href="logout.html">🚪 Logout</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Dropdown -->
+      <div class="notification-dropdown" id="notif-dropdown">
+        <h4>Notifications</h4>
+        <div class="notification-item">
+          Transcript of Records – <b>Processing</b>
+          <span>Sept 6, 2025</span>
+        </div>
+        <div class="notification-item">
+          Certificate of Enrollment – <b>Ready for Pickup</b>
+          <span>Sept 10, 2025</span>
+        </div>
+        <div class="notification-item">
+          Diploma Copy – <b>Rejected (Balance Required)</b>
+          <span>Sept 8, 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="bottom-cards">
+      <div class="card">
+        <h3>Your Latest Request</h3>
+        <p><strong>Transcript of Records</strong> – <span style="color:orange;">Processing</span></p>
+        <p style="font-size:14px; color:gray;">Submitted: Sept 6, 2025</p>
+      </div>
+
+      <div class="card">
+        <h3>Recent Requests</h3>
+        <ul>
+          <li>Transcript of Records – ✅ Completed</li>
+          <li>Certificate of Enrollment – ⏳ Processing</li>
+          <li>Diploma Copy – ❌ Rejected</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Reminders</h3>
+        <p>📌 Your Certificate of Enrollment will be ready on <b>Sept 10, 2025</b>.</p>
+        <p>⚡ Please settle <b>₱300</b> balance for your Diploma Copy.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Notification dropdown
+    const bell = document.getElementById("notif-bell");
+    const dropdown = document.getElementById("notif-dropdown");
+
+    bell.addEventListener("click", () => {
+      dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+    });
+
+    // User dropdown
+    const userMenu = document.getElementById("user-menu");
+    const userDropdown = document.getElementById("user-dropdown");
+
+    userMenu.addEventListener("click", () => {
+      userDropdown.style.display = userDropdown.style.display === "flex" ? "none" : "flex";
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!bell.contains(e.target) && !dropdown.contains(e.target)) {
+        dropdown.style.display = "none";
+      }
+      if (!userMenu.contains(e.target)) {
+        userDropdown.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

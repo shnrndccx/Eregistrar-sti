@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STI e-Registrar | Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #1e40af;
+      color: white;
+      height: 100vh;
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+    .sidebar h2 { text-align: center; margin-bottom: 30px; font-size: 20px; font-weight: bold; }
+    .sidebar img { display: block; margin: 0 auto 10px; width: 80px; }
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      margin: 5px 0;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #facc15;
+      color: black;
+      font-weight: bold;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 20px 30px;
+      overflow-y: auto;
+      margin-left: 250px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    .header h1 { font-size: 24px; margin: 0; }
+    .header p { margin: 5px 0 0; color: #6b7280; }
+
+    /* User Dropdown */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    .user-profile img { width: 40px; height: 40px; border-radius: 50%; }
+    .user-dropdown {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      min-width: 150px;
+      z-index: 1000;
+      flex-direction: column;
+    }
+    .user-dropdown a {
+      padding: 10px 15px;
+      text-decoration: none;
+      color: black;
+      font-size: 14px;
+    }
+    .user-dropdown a:hover { background: #f3f4f6; }
+
+    /* Profile Card */
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-top: 20px;
+    }
+    h2 {
+      margin: 0 0 20px;
+      font-size: 1.3rem;
+      color: #1e40af;
+    }
+
+    /* Profile Picture */
+    .profile-pic {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .profile-pic img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1e40af;
+    }
+
+    .upload-btn {
+      display: block;
+      margin: 10px auto 0;
+      background: #facc15;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .upload-btn:hover { background: #eab308; }
+
+    /* Form */
+    form label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    form input, form select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    form input:focus, form select:focus {
+      outline: none;
+      border-color: #1e40af;
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.3);
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: #facc15;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .save-btn:hover { background: #eab308; }
+
+    .success-message {
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      display: none;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="e-logo.png" alt="STI e-Registrar Logo">
+    <h2>STI e-Registrar</h2>
+    <a href="dashboard-user.html">🏠 Dashboard</a>
+    <a href="services.html">🛠 Services</a>
+    <a href="request-status.html">📄 My Requests</a>
+    <a href="payment.html">💳 Payment</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1>My Profile</h1>
+        <p>Manage your account information</p>
+      </div>
+      <div class="header-right">
+        <div class="user-profile" id="user-menu">
+          <span>Juan Dela Cruz</span>
+          <img src="https://i.pravatar.cc/100?img=12" alt="User Profile">
+          <div class="user-dropdown" id="user-dropdown">
+            <a href="profile.html">👤 Profile</a>
+            <a href="logout.html">🚪 Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👤 Profile Information</h2>
+
+      <!-- Profile Picture -->
+      <div class="profile-pic">
+        <img id="profileImage" src="https://i.pravatar.cc/150?img=12" alt="Profile Picture">
+      </div>
+      <input type="file" id="uploadInput" style="display:none;">
+      <button class="upload-btn" onclick="document.getElementById('uploadInput').click()">Change Picture</button>
+
+      <!-- Profile Form -->
+      <form id="profileForm">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" value="Juan Dela Cruz" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" value="juan@gmail.com" required>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" value="09123456789" required>
+
+        <label for="campus">Campus</label>
+        <select id="campus">
+          <option selected>STI Alabang</option>
+          <option>STI Cubao</option>
+          <option>STI Baguio</option>
+          <option>STI Global City</option>
+        </select>
+
+        <label for="program">Program</label>
+        <input type="text" id="program" value="BS Information Technology" required>
+
+        <button type="submit" class="save-btn">💾 Save Changes</button>
+        <p id="successMessage" class="success-message">✅ Profile updated successfully!</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Handle Picture Upload
+    document.getElementById("uploadInput").addEventListener("change", function(event) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("profileImage").src = e.target.result;
+      };
+      reader.readAsDataURL(event.target.files[0]);
+    });
+
+    // Handle Profile Save
+    document.getElementById("profileForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("successMessage").style.display = "block";
+      setTimeout(() => {
+        document.getElementById("successMessage").style.display = "none";
+      }, 3000);
+    });
+
+    // Handle User Dropdown
+    const userMenu = document.getElementById("user-menu");
+    const userDropdown = document.getElementById("user-dropdown");
+
+    userMenu.addEventListener("click", () => {
+      userDropdown.style.display = userDropdown.style.display === "flex" ? "none" : "flex";
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!userMenu.contains(e.target)) {
+        userDropdown.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

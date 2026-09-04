@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STI e-Registrar | Reports</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #1e40af;
+      color: white;
+      height: 100vh;
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .sidebar img {
+      display: block;
+      margin: 0 auto 10px;
+      width: 80px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      margin: 5px 0;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #facc15;
+      color: black;
+      font-weight: bold;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 40px 50px;
+      margin-left: 250px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .header p {
+      margin: 5px 0 0;
+      color: #6b7280;
+    }
+
+    /* User profile dropdown */
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .user-profile img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid #1e40af;
+    }
+
+    .user-dropdown {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: none;
+      flex-direction: column;
+      min-width: 160px;
+      z-index: 1000;
+    }
+
+    .user-dropdown a {
+      padding: 10px 15px;
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .user-dropdown a:hover {
+      background: #f4f4f4;
+    }
+
+    /* Reports section */
+    .reports {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+    }
+
+    .reports h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #1e3a8a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: bold;
+    }
+
+    /* Chart container */
+    .chart-container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="e-logo.png" alt="STI e-Registrar Logo">
+    <h2>Registrar Panel</h2>
+    <a href="dashboard-registrar.html">🏠 Dashboard</a>
+    <a href="managerequest.html">📄 Manage Requests</a>
+    <a href="reports.html" class="active">📊 Reports</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1>Reports</h1>
+        <p>Summary of student document requests</p>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile" id="user-menu">
+        <span>Registrar</span>
+        <img src="https://i.pravatar.cc/100?img=15" alt="Registrar Profile">
+
+        <!-- Dropdown -->
+        <div class="user-dropdown" id="user-dropdown">
+          <a href="logout.html">🚪 Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports Table -->
+    <div class="reports">
+      <h3>Document Requests Summary</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Total Requests</th>
+          </tr>
+        </thead>
+        <tbody id="report-table">
+          <!-- Filled by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-container">
+      <h3>Requests Overview</h3>
+      <canvas id="requestsChart" height="100"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // Example data (later connect to backend)
+    const reportData = {
+      "2nd Copy of Diploma": 12,
+      "Diploma (College, Appointment Needed)": 8,
+      "Diploma (Senior High School)": 15,
+      "Form 137": 22,
+      "Transfer Credentials": 10,
+      "Transcript of Records (TOR)": 30,
+      "Honorable Dismissal": 7,
+      "Certificate of Graduation / Course Completion": 11,
+      "Certified True Copy of Grades/Documents": 18,
+      "Certificate of Good Moral Character": 25,
+      "Other Certificates": 5,
+      "Returnee (Requires Head Office Approval)": 3
+    };
+
+    // Populate table
+    const tableBody = document.getElementById("report-table");
+    for (const [doc, count] of Object.entries(reportData)) {
+      const row = `<tr><td>${doc}</td><td>${count}</td></tr>`;
+      tableBody.innerHTML += row;
+    }
+
+    // Chart.js
+    const ctx = document.getElementById("requestsChart").getContext("2d");
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: Object.keys(reportData),
+        datasets: [{
+          label: "Number of Requests",
+          data: Object.values(reportData),
+          backgroundColor: "#1e40af"
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            ticks: { autoSkip: false, maxRotation: 45, minRotation: 45 }
+          }
+        }
+      }
+    });
+
+    // User dropdown toggle
+    const userMenu = document.getElementById("user-menu");
+    const userDropdown = document.getElementById("user-dropdown");
+
+    userMenu.addEventListener("click", () => {
+      userDropdown.style.display = userDropdown.style.display === "flex" ? "none" : "flex";
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!userMenu.contains(e.target)) {
+        userDropdown.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

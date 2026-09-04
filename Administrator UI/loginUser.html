@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STI e-Registrar | Admin Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+    body, html { height: 100%; overflow: hidden; }
+
+    .bg-video { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: -2; }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: -1; }
+    .container { display:flex; justify-content:center; align-items:center; height:100vh; position:relative; z-index:1; }
+
+    .card-inner { display:flex; flex-direction:row; background: rgba(255,255,255,0.15); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius:20px; box-shadow:0 6px 25px rgba(0,0,0,0.5); width:900px; max-width:95%; overflow:hidden; }
+
+    .welcome { flex:1.2; padding:60px 40px; display:flex; flex-direction:column; justify-content:center; align-items:center; background: rgba(30,64,175,0.85); color:white; text-align:center; }
+    .welcome img { width:100px; margin-bottom:15px; }
+    .welcome h3 { font-size:32px; font-weight:700; margin-bottom:20px; }
+    .welcome p { font-size:16px; line-height:1.6; }
+
+    .login { flex:1.3; padding:60px 40px; display:flex; flex-direction:column; justify-content:center; background: rgba(255,255,255,0.2); }
+    .login label { font-weight:600; display:block; margin-bottom:6px; color:#111827; }
+    .login input { width:100%; padding:14px; margin-bottom:18px; border-radius:10px; border:1px solid #d1d5db; outline:none; font-size:15px; }
+    .login input:focus { border-color:#1e40af; box-shadow: 0 0 0 2px rgba(30,64,175,0.3); }
+
+    .btn { width:100%; padding:14px; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; border:none; transition:0.3s ease; }
+    .btn-primary { background:#facc15; margin-bottom:12px; }
+    .btn-primary:hover { background:#eab308; }
+
+    .error-message { color: #dc2626; font-size: 14px; margin-bottom: 12px; display: none; }
+  </style>
+</head>
+<body>
+  <!-- Background Video -->
+  <iframe class="bg-video"
+    src="https://www.youtube.com/embed/WgTW4OllvmE?autoplay=1&mute=1&controls=0&loop=1&playlist=WgTW4OllvmE"
+    frameborder="0" allow="autoplay; fullscreen" allowfullscreen>
+  </iframe>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <div class="card-inner">
+      <div class="welcome">
+        <img src="e-logo.png" alt="STI Logo">
+        <h3>Administrator Login</h3>
+        <p>Only authorized administrators can access this panel.</p>
+      </div>
+
+      <div class="login">
+        <form id="loginForm">
+          <label for="username">Admin ID</label>
+          <input type="text" id="username" placeholder="eg. admin1" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+
+          <div id="error" class="error-message">Invalid Admin ID or Password.</div>
+
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Only ADMIN accounts allowed
+    const adminAccounts = [
+      { id: "admin1", password: "Admin#100!" },
+      { id: "admin2", password: "Admin#200!" },
+      { id: "admin3", password: "Admin#300!" },
+      { id: "admin4", password: "Admin#400!" }
+    ];
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const id = document.getElementById("username").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const errorBox = document.getElementById("error");
+
+      const account = adminAccounts.find(a => a.id.toLowerCase() === id && a.password === password);
+
+      if (!account) {
+        errorBox.style.display = "block";
+        return;
+      }
+
+      errorBox.style.display = "none";
+
+      // Store session role
+      localStorage.setItem("userRole", "admin");
+
+      // Redirect to admin dashboard
+      switch (account.role) {
+        case "admin":
+          window.location.href = "dashboard-admin.html";
+          break;
+        default:
+          window.location.href = "dashboard-admin.html";
+      }
+    });
+  </script>
+</body>
+</html>

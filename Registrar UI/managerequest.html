@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STI e-Registrar | Manage Requests</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #1e40af;
+      color: white;
+      height: 100vh;
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .sidebar img {
+      display: block;
+      margin: 0 auto 10px;
+      width: 80px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      margin: 5px 0;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #facc15;
+      color: black;
+      font-weight: bold;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 40px 50px;
+      margin-left: 250px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .header p {
+      margin: 5px 0 0;
+      color: #6b7280;
+    }
+
+    /* User profile dropdown */
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .user-profile img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid #1e40af;
+    }
+
+    .user-dropdown {
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: none;
+      flex-direction: column;
+      min-width: 160px;
+      z-index: 1000;
+    }
+
+    .user-dropdown a {
+      padding: 10px 15px;
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .user-dropdown a:hover {
+      background: #f4f4f4;
+    }
+
+    /* Requests Table */
+    .requests {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .requests h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #1e3a8a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-weight: bold;
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .urgent { background: #f87171; color: white; }
+    .medium { background: #facc15; color: black; }
+    .low { background: #fde68a; color: black; }
+
+    /* Inputs */
+    .action-select, .date-input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      font-size: 14px;
+    }
+
+    .date-input { width: 150px; }
+
+    .submit-btn {
+      background: #1e40af;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #facc15;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="e-logo.png" alt="STI e-Registrar Logo">
+    <h2>Registrar Panel</h2>
+    <a href="dashboard-registrar.html">🏠 Dashboard</a>
+    <a href="managerequests.html" class="active">📄 Manage Requests</a>
+    <a href="reports.html">📊 Reports</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1>Manage Requests</h1>
+        <p>Registrar can update actions & finish dates for student requests</p>
+      </div>
+
+      <!-- User Profile -->
+      <div class="user-profile" id="user-menu">
+        <span>Registrar</span>
+        <img src="https://i.pravatar.cc/100?img=15" alt="Registrar Profile">
+
+        <!-- Dropdown -->
+        <div class="user-dropdown" id="user-dropdown">
+          <a href="logout.html">🚪 Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Requests Table -->
+    <div class="requests">
+      <h3>All Document Requests</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Document</th>
+            <th>Priority</th>
+            <th>Date Requested</th>
+            <th>Expected Finish Date</th>
+            <th>Action</th>
+            <th>Submit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Juan Dela Cruz</td>
+            <td>Transcript of Records</td>
+            <td><span class="status urgent">High</span></td>
+            <td>Sept 12, 2025</td>
+            <td><input type="date" class="date-input"></td>
+            <td>
+              <select class="action-select">
+                <option value="">-- Select --</option>
+                <option value="processing">Process</option>
+                <option value="completed">Mark Completed</option>
+                <option value="rejected">Reject</option>
+              </select>
+            </td>
+            <td><button class="submit-btn">Submit</button></td>
+          </tr>
+          <tr>
+            <td>Ana Santos</td>
+            <td>Certificate of Enrollment</td>
+            <td><span class="status medium">Medium</span></td>
+            <td>Sept 11, 2025</td>
+            <td><input type="date" class="date-input"></td>
+            <td>
+              <select class="action-select">
+                <option value="">-- Select --</option>
+                <option value="processing">Process</option>
+                <option value="completed">Mark Completed</option>
+                <option value="rejected">Reject</option>
+              </select>
+            </td>
+            <td><button class="submit-btn">Submit</button></td>
+          </tr>
+          <tr>
+            <td>Mark Reyes</td>
+            <td>Diploma Copy</td>
+            <td><span class="status low">Low</span></td>
+            <td>Sept 10, 2025</td>
+            <td><input type="date" class="date-input"></td>
+            <td>
+              <select class="action-select">
+                <option value="">-- Select --</option>
+                <option value="processing">Process</option>
+                <option value="completed">Mark Completed</option>
+                <option value="rejected">Reject</option>
+              </select>
+            </td>
+            <td><button class="submit-btn">Submit</button></td>
+          </tr>
+          <tr>
+            <td>Maria Lopez</td>
+            <td>Good Moral Certificate</td>
+            <td><span class="status urgent">High</span></td>
+            <td>Sept 12, 2025</td>
+            <td><input type="date" class="date-input"></td>
+            <td>
+              <select class="action-select">
+                <option value="">-- Select --</option>
+                <option value="processing">Process</option>
+                <option value="completed">Mark Completed</option>
+                <option value="rejected">Reject</option>
+              </select>
+            </td>
+            <td><button class="submit-btn">Submit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // User dropdown toggle
+    const userMenu = document.getElementById("user-menu");
+    const userDropdown = document.getElementById("user-dropdown");
+
+    userMenu.addEventListener("click", () => {
+      userDropdown.style.display = userDropdown.style.display === "flex" ? "none" : "flex";
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!userMenu.contains(e.target)) {
+        userDropdown.style.display = "none";
+      }
+    });
+
+    // Handle submit button clicks
+    document.querySelectorAll(".submit-btn").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const row = this.closest("tr");
+        const student = row.cells[0].textContent;
+        const documentName = row.cells[1].textContent;
+        const date = row.querySelector(".date-input").value;
+        const action = row.querySelector(".action-select").value;
+
+        if (!date || !action) {
+          alert("⚠️ Please select an expected finish date and action before submitting.");
+          return;
+        }
+
+        alert(`✅ ${student}'s request for "${documentName}" has been updated.\nAction: ${action}\nExpected Finish Date: ${date}`);
+      });
+    });
+  </script>
+</body>
+</html>

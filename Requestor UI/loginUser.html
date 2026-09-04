@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STI e-Registrar | Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+    body, html { height: 100%; overflow: hidden; }
+
+    /* ===== BACKGROUND VIDEO ===== */
+    .bg-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* ===== DARK OVERLAY ===== */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: -1;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== LOGIN CARD ===== */
+    .card-inner {
+      display: flex;
+      flex-direction: row;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 20px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+      width: 1000px;
+      max-width: 95%;
+      overflow: hidden;
+    }
+
+    /* ===== LEFT SIDE (Welcome) ===== */
+    .welcome {
+      flex: 1.2;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(30, 64, 175, 0.85);
+      color: white;
+      text-align: center;
+    }
+    .welcome img { width: 100px; margin-bottom: 15px; }
+    .welcome h3 { font-size: 32px; font-weight: 700; margin-bottom: 20px; }
+    .welcome p { font-size: 16px; line-height: 1.6; }
+
+    /* ===== RIGHT SIDE (Form) ===== */
+    .login {
+      flex: 1.3;
+      padding: 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .login label { font-weight: 600; display: block; margin-bottom: 6px; color: #111827; }
+    .login input {
+      width: 100%; padding: 14px; margin-bottom: 18px;
+      border-radius: 10px; border: 1px solid #d1d5db;
+      outline: none; font-size: 15px;
+    }
+    .login input:focus {
+      border-color: #1e40af;
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.3);
+    }
+
+    /* ===== FORGOT PASSWORD LINK ===== */
+    .forgot {
+      text-align: right;
+      margin-top: -12px;
+      margin-bottom: 20px;
+    }
+    .forgot a {
+      font-size: 14px;
+      color: #1e40af;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .forgot a:hover { text-decoration: underline; }
+
+    /* ===== BUTTON ===== */
+    .btn {
+      width: 100%; padding: 14px;
+      border-radius: 10px;
+      font-size: 16px; font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s ease;
+    }
+    .btn-primary { background: #facc15; margin-bottom: 12px; }
+    .btn-primary:hover { background: #eab308; }
+
+    /* ===== FOOTER ===== */
+    .signup { text-align: center; margin-top: 12px; font-size: 14px; }
+    .signup a { color: #1e40af; font-weight: 600; text-decoration: none; }
+    .signup a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Background Video -->
+  <iframe class="bg-video"
+    src="https://www.youtube.com/embed/WgTW4OllvmE?autoplay=1&mute=1&controls=0&loop=1&playlist=WgTW4OllvmE"
+    frameborder="0" allow="autoplay; fullscreen" allowfullscreen>
+  </iframe>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <!-- Login Card -->
+    <div class="card-inner">
+      
+      <!-- Left (Welcome with Logo + Title) -->
+      <div class="welcome">
+        <img src="e-logo.png" alt="STI Logo">
+        <h3>Welcome Back!</h3>
+        <p>Login to access your requests, notifications, and updates from STI e-Registrar.</p>
+      </div>
+
+      <!-- Right (Form) -->
+      <div class="login">
+        <form id="loginForm">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" placeholder="eg. juan@gmail.com" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+
+          <div class="forgot">
+            <a href="forgotpasswordUser.html">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <div class="signup">
+          Not yet a member? <a href="registerUser.html">Sign Up</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+
+      const allowedDomains = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com"];
+      const isEduGov = email.endsWith(".edu") || email.endsWith(".gov");
+      const isAllowed = allowedDomains.some(domain => email.endsWith(domain));
+
+      if (!isAllowed && !isEduGov) {
+        alert("Please use a valid email provider (Gmail, Yahoo, Outlook, iCloud, Hotmail, .edu, or .gov).");
+        return;
+      }
+
+      if (password === "") {
+        alert("Please enter your password.");
+        return;
+      }
+
+      // Demo redirect
+      window.location.href = "dashboard-user.html";
+    });
+  </script>
+</body>
+</html>

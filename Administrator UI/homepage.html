@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Registrar | Homepage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #003399;
+      --blue-dark: #002266;
+      --yellow: #ffcc00;
+      --light: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: #222;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; }
+
+    /* Header */
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 5%;
+      background: var(--blue);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+      position: relative;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    .logo img {
+      height: 35px;
+      margin-right: 10px;
+    }
+
+    nav a {
+      margin-left: 2rem;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover { color: var(--yellow); }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--light);
+      overflow: hidden;
+    }
+
+    .video-background {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden; z-index: 0;
+    }
+
+    .video-background iframe {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 120%; height: 120%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 1rem;
+    }
+
+    .hero h1 { font-size: 3rem; font-weight: 700; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+
+    .cta-btn {
+      background: var(--yellow);
+      color: #000;
+      padding: 0.8rem 5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .cta-btn:hover { background: #e6b800; transform: translateY(-3px); }
+
+    /* Services */
+    .services {
+      padding: 4rem 8%;
+      background: var(--blue);
+      text-align: center;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .service-card {
+      background: var(--light);
+      color: #333;
+      padding: 2rem 1rem;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover { transform: translateY(-8px); }
+    .service-card h3 { color: var(--blue); margin-bottom: 1rem; font-weight: 700; }
+
+    /* About Section */
+    .about {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 3rem; padding: 5rem 8%; background: var(--light);
+    }
+
+    .about img { max-width: 380px; width: 100%; }
+    .about-text { flex: 1; }
+    .about-text h2 { color: var(--blue); margin-bottom: 1rem; font-size: 2rem; font-weight: 700; }
+    .about-text p { color: #333; margin-bottom: 1rem; }
+
+    /* Info Section */
+    .info {
+      background: var(--blue);
+      color: var(--light);
+      padding: 4rem 8%;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: var(--yellow);
+    }
+
+    .info p, .info a {
+      color: #ddd;
+      font-size: 0.95rem;
+    }
+
+    .socials a {
+      display: block;
+      color: #ddd;
+      margin-bottom: 0.5rem;
+    }
+
+    .socials a:hover { color: var(--yellow); }
+
+    .qr img {
+      max-width: 100px;
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--blue-dark);
+      text-align: center;
+      padding: 1rem;
+      color: #bbb;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="e-logo.png" alt="Logo">STI E-Registrar</div>
+  <nav>
+    <a href="https://helpdesk.sti.edu/User/Login?ReturnUrl=%2f">Helpdesk</a>
+    <a href="https://elms.sti.edu/page/show/495374">FAQ</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="video-background">
+    <iframe src="https://www.youtube.com/embed/1JfqZNQIFGI?autoplay=1&mute=1&loop=1&playlist=1JfqZNQIFGI&controls=0&showinfo=0&modestbranding=1" 
+      frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>Fast, Secure, and Convenient Access to Your Academic Records</h1>
+    <p>Request, track, and receive your documents anytime, anywhere.</p>
+    <a href="loginUser.html" class="cta-btn">Login</a>
+  </div>
+</section>
+
+<section class="services">
+  <h2 style="color: var(--yellow); font-size: 2rem;">Our Services</h2>
+  <div class="services-grid">
+    <div class="service-card"><h3>📄 Request Documents</h3><p>Submit transcript, diploma, or certificate requests online.</p></div>
+    <div class="service-card"><h3>📊 Track Status</h3><p>Check the progress of your request in real-time.</p></div>
+    <div class="service-card"><h3>💳 Payment Options</h3><p>Secure and flexible online payment channels.</p></div>
+    <div class="service-card"><h3>🤝 Support</h3><p>Get quick help from the registrar’s office.</p></div>
+  </div>
+</section>
+
+<section class="about">
+  <img src="55.png" alt="About">
+  <div class="about-text">
+    <h2>About the E-Registrar</h2>
+    <p>The E-Registrar digitizes the entire document request process, from submission and verification to payment and release. Whether you’re an alumni or returning student, our system ensures speed, accuracy, and convenience.</p>
+    <h2>Why Choose E-Registrar?</h2>
+    <p>Our platform streamlines every step of academic document requests, making the process faster and more transparent for alumni, transferees, and graduates. Inspired by enterprise systems, E-Registrar applies structured workflows to student records.</p>
+  </div>
+</section>
+
+<section class="info">
+  <div class="info-grid">
+    <div>
+      <h3>STI College</h3>
+      <p>📍 Location: STI Academic Center,<br>Ortigas Avenue Extension, Cainta, Rizal</p>
+      <p>📞 Phone: +63 2 88121784</p>
+      <p>ℹ️ STI Helpdesk: <a href="tps://helpdesk.sti.edu/User/Login?ReturnUrl=%2f">Click here</a></p>
+    </div>
+    <div>
+      <h3>Navigation</h3>
+      <p><a href="https://www.sti.edu/careers.asp">Careers</a></p>
+      <p><a href="https://www.sti.edu/stiedu-disclosures_details.asp">Company Disclosures</a></p>
+      <p><a href="https://www.sti.edu/payments/default.asp">Alternative Payment Service</a></p>
+      <p><a href="https://www.sti.edu/campuses.asp">Campuses</a></p>
+      <p><a href="https://i-cares.sti.edu/">I-CARES</a></p>
+    </div>
+    <div>
+      <h3>Get Regular Updates</h3>
+      <div class="socials">
+        <a href="https://www.facebook.com/sti.edu">Facebook</a>
+        <a href="https://www.youtube.com/user/STIdotEdu">YouTube</a>
+        <a href="https://www.instagram.com/sti_college/">Instagram</a>
+        <a href="https://x.com/sticollege">Twitter</a>
+        <a href="https://www.tiktok.com/@sti.edu">TikTok</a>
+      </div>
+    </div>
+    <div class="qr">
+      <h3>Other Links</h3>
+      <img src="https://www.sti.edu/images/NPC-Seal-2025-2026.png" alt="QR Code">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 STI Education Services Group, Inc. All rights reserved</p>
+</footer>
+
+</body>
+</html>

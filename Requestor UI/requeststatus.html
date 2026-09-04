@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STI e-Registrar | Request Status</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #1e40af;
+      color: white;
+      height: 100vh;
+      padding: 20px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+    .sidebar h2 { text-align: center; margin-bottom: 30px; font-size: 20px; font-weight: bold; }
+    .sidebar img { display: block; margin: 0 auto 10px; width: 80px; }
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      margin: 5px 0;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #facc15;
+      color: black;
+      font-weight: bold;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 20px 30px;
+      overflow-y: auto;
+      margin-left: 250px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    .header h1 { font-size: 24px; margin: 0; }
+    .header p { margin: 5px 0 0; color: #6b7280; }
+
+    /* Right side header */
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    .icons {
+      display: flex;
+      gap: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      position: relative;
+    }
+    .icon {
+      position: relative;
+    }
+    .icon::after {
+      content: "3";
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    /* Notification dropdown */
+    .notification-dropdown {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 60px;
+      width: 300px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .notification-dropdown h4 {
+      margin: 0;
+      padding: 12px;
+      background: #1e40af;
+      color: white;
+      font-size: 16px;
+    }
+    .notification-item {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      color: #333;
+    }
+    .notification-item:last-child { border-bottom: none; }
+    .notification-item span {
+      display: block;
+      font-size: 12px;
+      color: gray;
+      margin-top: 4px;
+    }
+
+    /* User dropdown */
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+    }
+    .user-profile img { width: 40px; height: 40px; border-radius: 50%; }
+    .user-dropdown {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      min-width: 150px;
+      z-index: 1000;
+      flex-direction: column;
+    }
+    .user-dropdown a {
+      padding: 10px 15px;
+      text-decoration: none;
+      color: black;
+      font-size: 14px;
+    }
+    .user-dropdown a:hover { background: #f3f4f6; }
+
+    /* Card */
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-top: 20px;
+    }
+
+    h2 {
+      margin: 0 0 15px;
+      font-size: 1.3rem;
+      color: #1e40af;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background: #1e40af;
+      color: white;
+    }
+    tr:hover { background: #f1f5f9; }
+
+    /* Status Badges */
+    .status {
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .processing { background: #fde68a; color: #92400e; }
+    .approved { background: #bbf7d0; color: #065f46; }
+    .ready { background: #a5f3fc; color: #0e7490; }
+    .completed { background: #86efac; color: #166534; }
+    .rejected { background: #fecaca; color: #991b1b; }
+
+    /* Search Bar */
+    .search-bar {
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .search-bar input {
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="e-logo.png" alt="STI e-Registrar Logo">
+    <h2>STI e-Registrar</h2>
+    <a href="dashboard-user.html">🏠 Dashboard</a>
+    <a href="services.html">🛠 Services</a>
+    <a href="requeststatus.html" class="active">📄 My Requests</a>
+    <a href="payment.html">💳 Payment</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1>My Request Status</h1>
+        <p>Track all your requested documents and their progress.</p>
+      </div>
+      <div class="header-right">
+        <div class="icons">
+          <span class="icon" id="notif-bell">🔔</span>
+        </div>
+        <div class="user-profile" id="user-menu">
+          <span>Juan Dela Cruz</span>
+          <img src="https://i.pravatar.cc/100?img=12" alt="User Profile">
+          <div class="user-dropdown" id="user-dropdown">
+            <a href="profile.html">👤 Profile</a>
+            <a href="logout.html">🚪 Logout</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Dropdown -->
+      <div class="notification-dropdown" id="notif-dropdown">
+        <h4>Notifications</h4>
+        <div class="notification-item">
+          Transcript of Records – <b>Processing</b>
+          <span>Sept 6, 2025</span>
+        </div>
+        <div class="notification-item">
+          Certificate of Enrollment – <b>Ready for Pickup</b>
+          <span>Sept 10, 2025</span>
+        </div>
+        <div class="notification-item">
+          Diploma Copy – <b>Rejected (Balance Required)</b>
+          <span>Sept 8, 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="search-bar">
+        <input type="text" id="search" placeholder="Search request...">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="requestTable">
+          <tr>
+            <td>Transcript of Records (TOR)</td>
+            <td>Sept 6, 2025</td>
+            <td><span class="status processing">Processing</span></td>
+            <td>Expected release: Sept 12, 2025</td>
+          </tr>
+          <tr>
+            <td>Certificate of Good Moral Character</td>
+            <td>Sept 1, 2025</td>
+            <td><span class="status approved">Approved</span></td>
+            <td>Ready for pickup</td>
+          </tr>
+          <tr>
+            <td>Diploma (College)</td>
+            <td>Aug 25, 2025</td>
+            <td><span class="status ready">Ready for Pickup</span></td>
+            <td>Visit Registrar Office</td>
+          </tr>
+          <tr>
+            <td>Form 137</td>
+            <td>Aug 15, 2025</td>
+            <td><span class="status completed">Completed</span></td>
+            <td>Document delivered</td>
+          </tr>
+          <tr>
+            <td>Transfer Credentials</td>
+            <td>Aug 5, 2025</td>
+            <td><span class="status rejected">Rejected</span></td>
+            <td>Incorrect payment receipt</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Handle Notifications
+    const bell = document.getElementById("notif-bell");
+    const notifDropdown = document.getElementById("notif-dropdown");
+    bell.addEventListener("click", () => {
+      notifDropdown.style.display = notifDropdown.style.display === "block" ? "none" : "block";
+    });
+
+    // Handle User Dropdown
+    const userMenu = document.getElementById("user-menu");
+    const userDropdown = document.getElementById("user-dropdown");
+    userMenu.addEventListener("click", () => {
+      userDropdown.style.display = userDropdown.style.display === "flex" ? "none" : "flex";
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!bell.contains(e.target) && !notifDropdown.contains(e.target)) {
+        notifDropdown.style.display = "none";
+      }
+      if (!userMenu.contains(e.target)) {
+        userDropdown.style.display = "none";
+      }
+    });
+
+    // Simple search filter
+    document.getElementById("search").addEventListener("input", function() {
+      const searchValue = this.value.toLowerCase();
+      const rows = document.querySelectorAll("#requestTable tr");
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchValue) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>

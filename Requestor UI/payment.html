@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STI e-Registrar | Payment</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f9fafb; display: flex; }
+
+    /* Sidebar */
+    .sidebar { width: 250px; background: #1e40af; color: white; height: 100vh; padding: 20px 0; position: fixed; left: 0; top: 0; }
+    .sidebar h2 { text-align: center; font-size: 20px; margin-bottom: 30px; }
+    .sidebar img { display: block; margin: 0 auto 10px; width: 80px; }
+    .sidebar a { display: block; padding: 12px 20px; margin: 5px 0; text-decoration: none; color: white; border-radius: 8px; transition: background 0.3s; }
+    .sidebar a:hover, .sidebar a.active { background: #facc15; color: black; font-weight: bold; }
+
+    /* Main */
+    .main-content { flex: 1; padding: 20px 30px; margin-left: 250px; }
+    .header { display: flex; justify-content: space-between; align-items: center; position: relative; }
+    .header h1 { margin: 0; font-size: 24px; }
+    .header p { margin: 5px 0 0; color: #6b7280; }
+
+    /* Right header */
+    .header-right { display: flex; align-items: center; gap: 20px; position: relative; }
+
+    /* Notification */
+    .icons { display: flex; gap: 15px; font-size: 22px; cursor: pointer; position: relative; }
+    .icon { position: relative; }
+    .icon::after {
+      content: "3";
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+    .notification-dropdown {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 60px;
+      width: 300px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow: hidden;
+      z-index: 1000;
+    }
+    .notification-dropdown h4 {
+      margin: 0;
+      padding: 12px;
+      background: #1e40af;
+      color: white;
+      font-size: 16px;
+    }
+    .notification-item {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      color: #333;
+    }
+    .notification-item:last-child { border-bottom: none; }
+    .notification-item span { display: block; font-size: 12px; color: gray; margin-top: 4px; }
+
+    /* User dropdown */
+    .user-profile { display: flex; align-items: center; gap: 8px; cursor: pointer; position: relative; }
+    .user-profile img { width: 40px; height: 40px; border-radius: 50%; }
+    .user-dropdown {
+      display: none;
+      position: absolute;
+      top: 50px;
+      right: 0;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      min-width: 150px;
+      z-index: 1000;
+      flex-direction: column;
+    }
+    .user-dropdown a { padding: 10px 15px; text-decoration: none; color: black; font-size: 14px; }
+    .user-dropdown a:hover { background: #f3f4f6; }
+
+    /* Card */
+    .card { background: white; padding: 20px; border-radius: 12px; margin-top: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    h2 { margin-top: 0; color: #1e40af; font-size: 18px; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+    th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #f3f4f6; color: #1e40af; }
+    .status { font-weight: bold; }
+    .paid { color: green; }
+    .unpaid { color: red; }
+
+    /* Methods */
+    .methods { display: flex; gap: 20px; }
+    .method { flex: 1; padding: 20px; background: #f3f4f6; border-radius: 12px; text-align: center; cursor: pointer; transition: background 0.3s, border 0.3s; border: 2px solid transparent; }
+    .method.active { border: 2px solid #1e40af; background: #e0e7ff; }
+    .method img { height: 50px; margin-bottom: 10px; }
+    .method h3 { margin: 8px 0; }
+
+    /* Button */
+    .pay-btn { margin-top: 20px; padding: 12px 20px; border: none; border-radius: 8px; font-weight: bold; background: #1e40af; color: white; cursor: pointer; transition: background 0.3s; }
+    .pay-btn:hover { background: #facc15; color: black; }
+
+    /* Modal */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000; }
+    .receipt-box { background: white; padding: 20px; width: 400px; border-radius: 10px; text-align: left; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-size: 14px; }
+    .receipt-box h2 { text-align: center; color: #1e40af; margin-bottom: 15px; }
+    .divider { border-top: 1px dashed #999; margin: 10px 0; }
+    .btn { background: #1e40af; color: white; padding: 8px 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; margin: 5px; }
+    .btn:hover { background: #facc15; color: black; }
+    .btn-group { text-align: center; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="e-logo.png" alt="STI e-Registrar Logo">
+    <h2>STI e-Registrar</h2>
+    <a href="dashboard-user.html">🏠 Dashboard</a>
+    <a href="services.html">🛠 Services</a>
+    <a href="requeststatus.html">📄 My Requests</a>
+    <a href="payment.html" class="active">💳 Payment</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main-content">
+    <div class="header">
+      <div>
+        <h1>Payment</h1>
+        <p>Manage your outstanding balances and choose your payment method</p>
+      </div>
+      <div class="header-right">
+        <div class="icons">
+          <span class="icon" id="notif-bell">🔔</span>
+        </div>
+        <div class="user-profile" id="user-menu">
+          <span>Juan Dela Cruz</span>
+          <img src="https://i.pravatar.cc/100?img=12">
+          <div class="user-dropdown" id="user-dropdown">
+            <a href="profile.html">👤 Profile</a>
+            <a href="logout.html">🚪 Logout</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Dropdown -->
+      <div class="notification-dropdown" id="notif-dropdown">
+        <h4>Notifications</h4>
+        <div class="notification-item">
+          Transcript of Records – <b>Processing</b>
+          <span>Sept 6, 2025</span>
+        </div>
+        <div class="notification-item">
+          Certificate of Enrollment – <b>Ready for Pickup</b>
+          <span>Sept 10, 2025</span>
+        </div>
+        <div class="notification-item">
+          Diploma Copy – <b>Rejected (Balance Required)</b>
+          <span>Sept 8, 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Balances -->
+    <div class="card">
+      <h2>📋 Outstanding Balances</h2>
+      <table>
+        <thead>
+          <tr><th>Select</th><th>Request</th><th>Amount</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" class="pay-item" data-request="Transcript of Records" data-amount="500"></td>
+            <td>Transcript of Records</td><td>P500</td><td class="status unpaid">Unpaid</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="pay-item" data-request="Diploma Copy" data-amount="300"></td>
+            <td>Diploma Copy</td><td>P300</td><td class="status unpaid">Unpaid</td>
+          </tr>
+          <tr>
+            <td>✔</td>
+            <td>Certificate of Enrollment</td><td>P200</td><td class="status paid">Paid</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Total Selected: P<span id="total">0</span></strong></p>
+    </div>
+
+    <!-- Payment -->
+    <div class="card">
+      <h2>💳 Choose Payment Method</h2>
+      <div class="methods">
+        <div class="method active" onclick="setMethod('GCash', event)">
+          <img src="gcash.png"><h3>GCash</h3>
+          <p>Pay securely using your GCash account.</p>
+        </div>
+        <div class="method" onclick="setMethod('Cashier', event)">
+          <img src="cashierr.png"><h3>Cashier</h3>
+          <p>Visit the Accounting Office to settle your payment.</p>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <button class="pay-btn" onclick="showReceipt()">Proceed to Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="receiptModal">
+    <div class="receipt-box" id="receiptContent"></div>
+  </div>
+
+<script>
+  let paymentMethod = "GCash";
+
+  function setMethod(method, e) {
+    paymentMethod = method;
+    document.querySelectorAll(".method").forEach(el => el.classList.remove("active"));
+    e.currentTarget.classList.add("active");
+  }
+
+  // Notifications
+  const bell = document.getElementById("notif-bell");
+  const notifDropdown = document.getElementById("notif-dropdown");
+  bell.addEventListener("click", () => {
+    notifDropdown.style.display = notifDropdown.style.display === "block" ? "none" : "block";
+  });
+
+  // User Dropdown
+  const userMenu = document.getElementById("user-menu");
+  const userDropdown = document.getElementById("user-dropdown");
+  userMenu.addEventListener("click", () => {
+    userDropdown.style.display = userDropdown.style.display === "flex" ? "none" : "flex";
+  });
+
+  // Close dropdowns when clicking outside
+  document.addEventListener("click", (e) => {
+    if (!bell.contains(e.target) && !notifDropdown.contains(e.target)) {
+      notifDropdown.style.display = "none";
+    }
+    if (!userMenu.contains(e.target)) {
+      userDropdown.style.display = "none";
+    }
+  });
+
+  // Update total
+  document.querySelectorAll(".pay-item").forEach(cb => cb.addEventListener("change", updateTotal));
+  function updateTotal() {
+    let total = 0;
+    document.querySelectorAll(".pay-item:checked").forEach(cb => {
+      total += parseInt(cb.getAttribute("data-amount"));
+    });
+    document.getElementById("total").textContent = total;
+  }
+
+  function showReceipt() {
+    let total = document.getElementById("total").textContent;
+    if (total == "0" && paymentMethod === "Cashier") { 
+      alert("Please select at least one request to pay."); 
+      return; 
+    }
+
+    let content = "";
+    if (paymentMethod === "Cashier") {
+      // Receipt Layout
+      let requests = [];
+      document.querySelectorAll(".pay-item:checked").forEach(cb => {
+        requests.push(cb.getAttribute("data-request") + " (₱" + cb.getAttribute("data-amount") + ")");
+      });
+
+      const transNo = "TXN" + Math.floor(100000 + Math.random() * 900000);
+      const date = new Date();
+
+      content = `
+        <h2>🧾 Payment Receipt</h2>
+        <p><strong>Transaction No.:</strong> ${transNo}</p>
+        <p><strong>Name:</strong> Juan Dela Cruz</p>
+        <p><strong>Paid Requests:</strong><br>${requests.join("<br>")}</p>
+        <p><strong>Total Amount:</strong> ₱${total}</p>
+        <p><strong>Payment Method:</strong> ${paymentMethod}</p>
+        <p><strong>Date & Time:</strong> ${date.toLocaleString()}</p>
+        <div class="divider"></div>
+        <p><strong>Reminder:</strong> Please claim your receipt at the Accounting Office.</p>
+        <div class="btn-group">
+          <button class="btn" onclick="downloadPDF()">Download PDF</button>
+          <button class="btn" onclick="closeReceipt()">Close</button>
+        </div>
+      `;
+    } else {
+      // GCash Instructions Layout
+      content = `
+        <h2>📱 GCash Payment Instructions</h2>
+        <ol>
+          <li>Select <b>“Pay Bills”</b> Icon</li>
+          <li>Select <b>“Schools”</b></li>
+          <li>Find and select <b>STI</b></li>
+          <li>Select <b>STI Global City</b></li>
+          <li>Encode your payment details</li>
+        </ol>
+        <div class="divider"></div>
+        <p><b>Settle the remaining downpayment on or before January 17, 2024</b></p>
+        <p style="color:red; font-size:13px;">📧 Please email your payment confirmation to <b>accounting.office@globalcity.sti.edu.ph</b></p>
+        <div class="btn-group">
+          <button class="btn" onclick="closeReceipt()">Close</button>
+        </div>
+      `;
+    }
+
+    document.getElementById("receiptContent").innerHTML = content;
+    document.getElementById("receiptModal").style.display = "flex";
+  }
+
+  function closeReceipt() {
+    document.getElementById('receiptModal').style.display = "none";
+  }
+
+  async function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(16);
+    doc.text("STI e-Registrar Receipt", 105, 15, { align: "center" });
+
+    doc.setFontSize(12);
+    doc.setFont("helvetica","normal");
+    doc.text("Transaction No.: " + document.querySelector("#receiptContent strong").innerText, 20, 30);
+    doc.text("Name: Juan Dela Cruz", 20, 40);
+    doc.text("Payment Method: " + paymentMethod, 20, 50);
+    doc.text("Date & Time: " + new Date().toLocaleString(), 20, 60);
+
+    doc.save("receipt.pdf");
+  }
+</script>
+</body>
+</html>
